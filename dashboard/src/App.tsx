@@ -5,11 +5,9 @@ import { Layout } from './components/Layout'
 import { DashboardPage } from './pages/DashboardPage'
 import { EntriesPage } from './pages/EntriesPage'
 import { LoginPage } from './pages/LoginPage'
+import { ShiftsPage } from './pages/ShiftsPage'
 
-// Temporary page body until the real pages are built.
-function Placeholder({ name }: { name: string }) {
-  return <p className="text-text-secondary">{name} page is coming next.</p>
-}
+ 
 
 function AppRoutes() {
   const { profile, loading } = useAuth()
@@ -28,7 +26,7 @@ function AppRoutes() {
       <Route element={profile ? <Layout /> : <Navigate to="/login" replace />}>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/entries" element={<EntriesPage />} />
-        <Route path="/shifts" element={<Placeholder name="Shifts & Reports" />} />
+        <Route path="/shifts" element={<ShiftsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
