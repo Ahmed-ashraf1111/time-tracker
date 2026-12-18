@@ -63,7 +63,6 @@ async function buildSummary(q: z.infer<typeof reportQuery>): Promise<SummaryLine
     .select(
       "user_id, clock_in, clock_out, profiles!time_entries_user_id_fkey(name, weekly_target_hours), shifts(planned_start, planned_end), breaks(start_at, end_at)"
     )
-    .not("clock_out", "is", null)
     .order("clock_in", { ascending: true });
   if (q.userId) query = query.eq("user_id", q.userId);
   if (q.from) query = query.gte("clock_in", q.from);
@@ -73,7 +72,7 @@ async function buildSummary(q: z.infer<typeof reportQuery>): Promise<SummaryLine
   if (error) throw error;
   const rows = (data ?? []) as unknown as Row[];
 
-  const lines = new Map<string, { line: SummaryLine; minutes: number; target: number }>();
+  const lines = new Map<string, { line: SummaryLine; minutes: number; overtimeMinutes: number }>();
   for (const r of rows) {
     const bucket = bucketOf(new Date(r.clock_in), q.period);
     const key = `${r.user_id}|${bucket}`;
@@ -89,11 +88,17 @@ async function buildSummary(q: z.infer<typeof reportQuery>): Promise<SummaryLine
           lateArrivals: 0,
         },
         minutes: 0,
-        target: r.profiles?.weekly_target_hours ?? 40,
+        overtimeMinutes: 0,
       };
       lines.set(key, entry);
     }
     entry.minutes += workedMinutes(r);
+
+    if (r.clock_out && r.shifts) {
+      const over =
+        (new Date(r.clock_out).getTime() - new Date(r.shifts.planned_end).getTime()) / 60000;
+      if (over > 0) entry.overtimeMinutes += over;
+    }
 
     if (r.shifts) {
       const lateBy =
@@ -102,14 +107,13 @@ async function buildSummary(q: z.infer<typeof reportQuery>): Promise<SummaryLine
     }
   }
 
-  // Overtime is the time above the weekly target, scaled to the period length
-  const factor = { day: 1 / 5, week: 1, month: 52 / 12 }[q.period];
-  return [...lines.values()].map(({ line, minutes, target }) => {
+  // Overtime is the time worked after the planned end of the shift
+  return [...lines.values()].map(({ line, minutes, overtimeMinutes }) => {
     const hours = minutes / 60;
     return {
       ...line,
       workedHours: Math.round(hours * 100) / 100,
-      overtimeHours: Math.round(Math.max(0, hours - target * factor) * 100) / 100,
+      overtimeHours: Math.round((overtimeMinutes / 60) * 100) / 100,
     };
   });
 }
