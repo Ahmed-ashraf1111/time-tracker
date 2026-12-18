@@ -1,56 +1,55 @@
-# Welcome to your Expo app 👋
+# Time Tracker Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Employee app for clocking in and out, managing breaks, and viewing shifts and history. Built with Expo SDK 58, React Native and expo-router.
 
-## Get started
+## Screens
 
-1. Install dependencies
+- Login
+- Clock
+- Shifts
+- History
+- Profile
 
-   ```bash
+## Requirements
+
+- Node.js and npm
+- Expo Go (SDK 58) on a phone, on the same Wi-Fi network as the computer
+- The backend running (see ../backend/README.md)
+
+## Setup
+
+1. Install dependencies:
+
    npm install
-   ```
 
-2. Start the app
+2. Create the env file from the example:
 
-   ```bash
-   npx expo start
-   ```
+   copy .env.example .env
 
-In the output, you'll find options to open the app in a
+3. Open .env and set EXPO_PUBLIC_API_URL to your computer's LAN IP, for example http://192.168.1.10:3000. Do not use localhost, a real phone cannot reach it.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+4. Start the app:
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+   npx expo start --lan
 
-## Get a fresh project
+5. Scan the QR code with Expo Go.
 
-When you're ready, run:
+If Metro shows odd cache errors, restart with:
 
-```bash
-npm run reset-project
-```
+       npx expo start --lan --clear
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Scripts
 
-### Other setup steps
+- npm start: start the Expo dev server
+- npm run android: start and open on Android
+- npm run ios: start and open on iOS
+- npm run web: start the web version
+- npm run lint: run Expo lint
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Environment variables
 
-## Learn more
+- EXPO_PUBLIC_API_URL: base URL of the backend API
 
-To learn more about developing your project with Expo, look at the following resources:
+## Demo accounts
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+See the main README at the repository root.
