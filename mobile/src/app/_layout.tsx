@@ -15,8 +15,33 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuroraBackground } from '@/components/aurora-background';
 import { ToastProvider } from '@/components/toast';
 import { useTheme } from '@/hooks/use-theme';
+import { AuthProvider, useAuth } from '@/lib/auth-context';
 
 SplashScreen.preventAutoHideAsync();
+
+function RootStack() {
+  const { ready, signedIn } = useAuth();
+
+  if (!ready) return null;
+
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: 'transparent' },
+        animation: 'fade',
+      }}
+    >
+      <Stack.Protected guard={signedIn}>
+        <Stack.Screen name="(tabs)" />
+      </Stack.Protected>
+      <Stack.Protected guard={!signedIn}>
+        <Stack.Screen name="login" />
+      </Stack.Protected>
+      <Stack.Screen name="design" />
+    </Stack>
+  );
+}
 
 export default function RootLayout() {
   const { colors, isDark } = useTheme();
@@ -33,31 +58,22 @@ export default function RootLayout() {
 
   if (!fontsLoaded) return null;
 
+  const base = isDark ? DarkTheme : DefaultTheme;
+
   return (
     <SafeAreaProvider>
       <View style={{ flex: 1, backgroundColor: colors.background }}>
         <AuroraBackground />
         <StatusBar style={isDark ? 'light' : 'dark'} />
-        <ToastProvider>
-          <ThemeProvider
-            value={{
-              ...(isDark ? DarkTheme : DefaultTheme),
-              colors: {
-                ...(isDark ? DarkTheme : DefaultTheme).colors,
-                background: 'transparent',
-                card: 'transparent',
-              },
-            }}
-          >
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: 'transparent' },
-              animation: 'fade',
-            }}
-          />
-                    </ThemeProvider>
-        </ToastProvider>
+        <ThemeProvider
+          value={{ ...base, colors: { ...base.colors, background: 'transparent', card: 'transparent' } }}
+        >
+          <AuthProvider>
+            <ToastProvider>
+              <RootStack />
+            </ToastProvider>
+          </AuthProvider>
+        </ThemeProvider>
       </View>
     </SafeAreaProvider>
   );
