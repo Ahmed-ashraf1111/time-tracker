@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import type { ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { GlassCard } from './GlassCard'
 
@@ -10,6 +11,7 @@ type ModalProps = {
 }
 
 // Centered dialog over a dark overlay. Closes on Escape or a click outside.
+// Rendered in a portal so page transforms cannot shift the fixed overlay.
 export function Modal({ title, onClose, children }: ModalProps) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -19,7 +21,7 @@ export function Modal({ title, onClose, children }: ModalProps) {
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-40 flex items-center justify-center bg-overlay p-4"
       onMouseDown={(e) => {
@@ -44,6 +46,7 @@ export function Modal({ title, onClose, children }: ModalProps) {
           </div>
         </GlassCard>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
