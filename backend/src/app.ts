@@ -15,7 +15,12 @@ export async function buildApp() {
   const app = Fastify({ logger: { level: "info" } });
 
   await app.register(helmet);
-  await app.register(cors, { origin: true });
+  await app.register(cors, {
+    origin: true,
+    methods: ["GET", "POST", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Authorization", "Content-Type"],
+    exposedHeaders: ["Content-Disposition"],
+  });
   await app.register(rateLimit, { max: 200, timeWindow: "1 minute" });
 
   // One error format for the whole API: { statusCode, error, message }
