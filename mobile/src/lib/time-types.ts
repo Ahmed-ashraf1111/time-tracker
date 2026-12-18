@@ -52,3 +52,19 @@ export type BreakRule = {
   minWorkMinutes: number;
   requiredBreakMinutes: number;
 };
+
+// Breaks inside GET /time-entries/my come without time_entry_id.
+export type HistoryBreak = {
+  id: string;
+  start_at: string;
+  end_at: string | null;
+};
+
+export type HistoryEntry = TimeEntry & { breaks: HistoryBreak[] };
+
+export type HistoryPage = {
+  page: number;
+  pageSize: number;
+  total: number;
+  items: HistoryEntry[];
+};
