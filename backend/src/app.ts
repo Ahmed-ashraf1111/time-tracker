@@ -8,6 +8,7 @@ import { shiftRoutes } from "./routes/shifts.js";
 import { timeEntryRoutes } from "./routes/time-entries.js";
 import { breakRoutes } from "./routes/breaks.js";
 import { reportRoutes } from "./routes/reports.js";
+import { profileRoutes } from "./routes/profile.js";
 
 export async function buildApp() {
   const app = Fastify({ logger: { level: "info" } });
@@ -54,6 +55,7 @@ export async function buildApp() {
   await app.register(timeEntryRoutes);
   await app.register(breakRoutes);
   await app.register(reportRoutes);
+    await app.register(profileRoutes);
 
   return app;
 }
