@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { Loader } from './components/Loader'
 import { Layout } from './components/Layout'
+import { EntriesPage } from './pages/EntriesPage'
 import { LoginPage } from './pages/LoginPage'
 
 // Temporary page body until the real pages are built.
@@ -25,7 +26,7 @@ function AppRoutes() {
       <Route path="/login" element={profile ? <Navigate to="/" replace /> : <LoginPage />} />
       <Route element={profile ? <Layout /> : <Navigate to="/login" replace />}>
         <Route path="/" element={<Placeholder name="Dashboard" />} />
-        <Route path="/entries" element={<Placeholder name="Time Entries" />} />
+        <Route path="/entries" element={<EntriesPage />} />
         <Route path="/shifts" element={<Placeholder name="Shifts & Reports" />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
