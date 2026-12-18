@@ -1,4 +1,5 @@
 const BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? '';
+const REQUEST_TIMEOUT_MS = 10000;
 
 export class ApiError extends Error {
   statusCode: number;
@@ -37,15 +38,22 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (auth && accessToken) headers.Authorization = `Bearer ${accessToken}`;
 
+  // Stop waiting after 10 seconds so a dead server shows an error instead of loading forever.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
   let response: Response;
   try {
     response = await fetch(`${BASE_URL}${path}`, {
       method,
       headers,
       body: body !== undefined ? JSON.stringify(body) : undefined,
+      signal: controller.signal,
     });
   } catch {
     throw new ApiError(0, 'Cannot reach the server. Check your connection.');
+  } finally {
+    clearTimeout(timer);
   }
 
   const text = await response.text();

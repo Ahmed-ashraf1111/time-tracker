@@ -57,7 +57,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           entering={FadeInUp.springify().damping(16)}
           exiting={FadeOutUp.duration(200)}
           pointerEvents="none"
-          style={[styles.host, { top: insets.top + Spacing.sm }]}
+          style={[styles.host, { top: insets.top - 6 }]}
         >
           <View
             style={[
