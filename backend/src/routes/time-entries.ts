@@ -157,10 +157,11 @@ export async function timeEntryRoutes(app: FastifyInstance) {
           0
         ) / 60000
       );
-      const workedMinutes = Math.round(
+      const presenceMinutes = Math.round(
         (new Date(now).getTime() - new Date(open.clock_in).getTime()) / 60000
       );
-      const owed = breakShortfall(workedMinutes, takenMinutes, rules ?? []);
+      const workedMinutes = Math.max(0, presenceMinutes - takenMinutes);
+      const owed = breakShortfall(presenceMinutes, takenMinutes, rules ?? []);
 
       return reply.send({
         ...entry,
