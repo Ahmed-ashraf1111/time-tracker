@@ -57,20 +57,25 @@ export async function timeEntryRoutes(app: FastifyInstance) {
       const user = req.user!;
 
       const now = new Date();
-      const dayStart = new Date(now);
-      dayStart.setUTCHours(0, 0, 0, 0);
-      const dayEnd = new Date(dayStart.getTime() + 24 * 60 * 60 * 1000);
+      const windowMs = 12 * 60 * 60 * 1000;
+      const windowStart = new Date(now.getTime() - windowMs);
+      const windowEnd = new Date(now.getTime() + windowMs);
 
       const { data: shifts } = await supabaseAdmin
         .from("shifts")
         .select("id, planned_start, planned_end")
         .eq("user_id", user.id)
         .eq("status", "scheduled")
-        .gte("planned_end", dayStart.toISOString())
-        .lt("planned_start", dayEnd.toISOString())
-        .order("planned_start", { ascending: true });
+        .gte("planned_end", windowStart.toISOString())
+        .lte("planned_start", windowEnd.toISOString());
 
-      const shiftId = shifts && shifts.length > 0 ? shifts[0]!.id : null;
+      // pick the shift whose start is closest to the clock-in time
+      const nearest = (shifts ?? []).sort(
+        (a, b) =>
+          Math.abs(new Date(a.planned_start).getTime() - now.getTime()) -
+          Math.abs(new Date(b.planned_start).getTime() - now.getTime())
+      )[0];
+      const shiftId = nearest ? nearest.id : null;
 
       const { data, error } = await supabaseAdmin
         .from("time_entries")
@@ -81,7 +86,7 @@ export async function timeEntryRoutes(app: FastifyInstance) {
       if (error) {
         // unique index one_open_entry_per_user
         const open = error.code === "23505";
-        if (!open) req.log.error({ code: error.code, msg: error.message }, "clock-in insert failed");
+        if (!open) req.log.error({ code: error.code, msg: error.message, details: error.details, hint: error.hint }, "clock-in insert failed");
         return reply.status(open ? 409 : 400).send({
           statusCode: open ? 409 : 400,
           error: open ? "Conflict" : "Bad Request",

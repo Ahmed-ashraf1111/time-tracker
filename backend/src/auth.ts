@@ -1,5 +1,5 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
-import { supabaseAdmin } from "./supabase.js";
+import { supabaseAuth } from "./supabase.js";
 
 export type Role = "employee" | "manager" | "admin";
 
@@ -45,7 +45,7 @@ export async function requireAuth(req: FastifyRequest, reply: FastifyReply) {
   }
 
   const token = header.slice(7);
-  const { data, error } = await supabaseAdmin.auth.getUser(token);
+  const { data, error } = await supabaseAuth.auth.getUser(token);
   if (error || !data.user) {
     return unauthorized(reply, "Invalid or expired token");
   }
