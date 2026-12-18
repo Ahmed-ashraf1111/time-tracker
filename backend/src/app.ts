@@ -5,6 +5,8 @@ import rateLimit from "@fastify/rate-limit";
 import { ZodError } from "zod";
 import { authRoutes } from "./routes/auth.js";
 import { shiftRoutes } from "./routes/shifts.js";
+import { timeEntryRoutes } from "./routes/time-entries.js";
+import { breakRoutes } from "./routes/breaks.js";
 
 export async function buildApp() {
   const app = Fastify({ logger: { level: "info" } });
@@ -48,6 +50,8 @@ export async function buildApp() {
 
   await app.register(authRoutes);
   await app.register(shiftRoutes);
+  await app.register(timeEntryRoutes);
+  await app.register(breakRoutes);
 
   return app;
 }
