@@ -27,12 +27,14 @@ export function setUnauthorizedHandler(handler: UnauthorizedHandler | null) {
 type RequestOptions = {
   method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
   body?: unknown;
+  formData?: FormData;
+  timeoutMs?: number;
   auth?: boolean;
 };
 
 // Single entry point for all backend calls. Errors use the backend format { statusCode, error, message }.
 export async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { method = 'GET', body, auth = true } = options;
+  const { method = 'GET', body, formData, timeoutMs = REQUEST_TIMEOUT_MS, auth = true } = options;
 
   const headers: Record<string, string> = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
@@ -40,14 +42,14 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
 
   // Stop waiting after 10 seconds so a dead server shows an error instead of loading forever.
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   let response: Response;
   try {
     response = await fetch(`${BASE_URL}${path}`, {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: formData ?? (body !== undefined ? JSON.stringify(body) : undefined),
       signal: controller.signal,
     });
   } catch {
