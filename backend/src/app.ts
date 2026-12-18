@@ -3,6 +3,7 @@ import cors from "@fastify/cors";
 import helmet from "@fastify/helmet";
 import rateLimit from "@fastify/rate-limit";
 import { ZodError } from "zod";
+import { authRoutes } from "./routes/auth.js";
 
 export async function buildApp() {
   const app = Fastify({ logger: { level: "info" } });
@@ -43,6 +44,8 @@ export async function buildApp() {
   });
 
   app.get("/health", async () => ({ status: "ok" }));
+
+  await app.register(authRoutes);
 
   return app;
 }
