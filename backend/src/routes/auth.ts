@@ -47,7 +47,7 @@ export async function authRoutes(app: FastifyInstance) {
   });
 
   // Login returns the session; the access token carries the user_role claim.
-  app.post("/auth/login", async (req, reply) => {
+  app.post("/auth/login", { config: { rateLimit: { max: 10, timeWindow: "1 minute" } } }, async (req, reply) => {
     const body = loginBody.parse(req.body);
 
     const { data, error } = await supabaseAdmin.auth.signInWithPassword({
@@ -71,7 +71,7 @@ export async function authRoutes(app: FastifyInstance) {
   });
 
   // Always answers the same way so it does not reveal which emails exist.
-  app.post("/auth/forgot-password", async (req) => {
+  app.post("/auth/forgot-password", { config: { rateLimit: { max: 5, timeWindow: "1 minute" } } }, async (req) => {
     const body = forgotBody.parse(req.body);
     await supabaseAdmin.auth.resetPasswordForEmail(body.email);
     return { message: "If the email exists, a reset link has been sent" };
