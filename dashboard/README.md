@@ -19,17 +19,23 @@ Only admin and manager accounts can sign in. Employee accounts are rejected.
 
 1. Install dependencies:
 
+   ```bash
    npm install
+   ```
 
 2. Create the env file from the example:
 
+   ```bash
    copy .env.example .env
+   ```
 
 3. Set VITE_API_URL in .env to the backend URL, for example http://localhost:3000
 
 4. Start the dev server:
 
+   ```bash
    npm run dev
+   ```
 
 5. Open http://localhost:5173
 

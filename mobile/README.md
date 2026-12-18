@@ -20,17 +20,23 @@ Employee app for clocking in and out, managing breaks, and viewing shifts and hi
 
 1. Install dependencies:
 
+   ```bash
    npm install
+   ```
 
 2. Create the env file from the example:
 
+   ```bash
    copy .env.example .env
+   ```
 
 3. Open .env and set EXPO_PUBLIC_API_URL to your computer's LAN IP, for example http://192.168.1.10:3000. Do not use localhost, a real phone cannot reach it.
 
 4. Start the app:
 
+   ```bash
    npx expo start --lan
+   ```
 
 5. Scan the QR code with Expo Go.
 

@@ -11,15 +11,21 @@ REST API for the Time Tracker app. Built with Fastify 5, TypeScript, Zod and Sup
 
 1. Install dependencies:
 
+   ```bash
    npm install
+   ```
 
 2. Create the env file from the example and fill in the values:
 
+   ```bash
    copy .env.example .env
+   ```
 
 3. Start the dev server:
 
+   ```bash
    npm run dev
+   ```
 
 The API listens on http://localhost:3000 by default.
 
