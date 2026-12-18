@@ -1,14 +1,16 @@
-/**
- * Learn more about light and dark modes:
- * https://docs.expo.dev/guides/color-schemes/
- */
-
-import { Colors } from '@/constants/theme';
+import { Colors, type Palette, type ThemeMode } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
-export function useTheme() {
-  const scheme = useColorScheme();
-  const theme = scheme === 'dark' ? 'dark' : 'light';
+export type Theme = {
+  mode: ThemeMode;
+  colors: Palette;
+  isDark: boolean;
+};
 
-  return Colors[theme];
+// Dark-first: only an explicit light scheme switches to the light palette.
+export function useTheme(): Theme {
+  const scheme = useColorScheme();
+  const mode: ThemeMode = scheme === 'light' ? 'light' : 'dark';
+
+  return { mode, colors: Colors[mode], isDark: mode === 'dark' };
 }
