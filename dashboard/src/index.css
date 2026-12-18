@@ -1,0 +1,98 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+/* Aurora Glow design tokens, same values as the mobile app (dark palette) */
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+
+  --color-background: #0a0b14;
+  --color-background-alt: #11132a;
+  --color-surface: rgba(14, 16, 38, 0.62);
+  --color-surface-strong: rgba(255, 255, 255, 0.1);
+  --color-border: rgba(255, 255, 255, 0.14);
+  --color-border-strong: rgba(255, 255, 255, 0.22);
+
+  --color-text: #f5f6ff;
+  --color-text-secondary: #b4b8d6;
+  --color-text-muted: #7c80a3;
+
+  --color-primary: #6366f1;
+  --color-primary-soft: rgba(99, 102, 241, 0.18);
+  --color-violet: #8b5cf6;
+  --color-cyan: #22d3ee;
+  --color-success: #10b981;
+  --color-success-soft: rgba(16, 185, 129, 0.18);
+  --color-danger: #f43f5e;
+  --color-danger-soft: rgba(244, 63, 94, 0.18);
+  --color-warning: #f59e0b;
+  --color-warning-soft: rgba(245, 158, 11, 0.18);
+  --color-info: #38bdf8;
+  --color-overlay: rgba(5, 6, 14, 0.72);
+  --color-skeleton: rgba(255, 255, 255, 0.06);
+  --color-skeleton-highlight: rgba(255, 255, 255, 0.16);
+  --color-aurora-a: #6366f1;
+  --color-aurora-b: #8b5cf6;
+  --color-aurora-c: #14b8a6;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-led: led 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  --animate-aurora-drift: aurora-drift 22s ease-in-out infinite alternate;
+  --animate-ripple: ripple 1.6s ease-out infinite;
+  --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-spin-band: spin-band 5.2s linear infinite;
+
+  @keyframes shimmer {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+  }
+  @keyframes led {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(3); opacity: 0; }
+  }
+  @keyframes aurora-drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(40px, -30px, 0) scale(1.12); }
+  }
+  @keyframes ripple {
+    0% { transform: scale(0.4); opacity: 0.9; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  @keyframes rise {
+    0% { opacity: 0; transform: translateY(12px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes spin-band {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keep the dark glass look when the browser autofills a field. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #0a0c1f inset;
+  -webkit-text-fill-color: #f5f6ff;
+  caret-color: #f5f6ff;
+  transition: background-color 9999s ease-in-out 0s;
+}
