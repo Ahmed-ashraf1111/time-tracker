@@ -38,7 +38,6 @@ function RootStack() {
       <Stack.Protected guard={!signedIn}>
         <Stack.Screen name="login" />
       </Stack.Protected>
-      <Stack.Screen name="design" />
     </Stack>
   );
 }
