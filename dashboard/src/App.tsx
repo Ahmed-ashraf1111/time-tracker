@@ -1,18 +1,12 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { Loader } from './components/Loader'
+import { Layout } from './components/Layout'
 import { LoginPage } from './pages/LoginPage'
 
-function Home() {
-  const { profile, logout } = useAuth()
-  return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4">
-      <p>Signed in as {profile?.name} ({profile?.role})</p>
-      <button className="rounded-md border border-border px-4 py-2" onClick={logout}>
-        Sign out
-      </button>
-    </div>
-  )
+// Temporary page body until the real pages are built.
+function Placeholder({ name }: { name: string }) {
+  return <p className="text-text-secondary">{name} page is coming next.</p>
 }
 
 function AppRoutes() {
@@ -29,7 +23,11 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/login" element={profile ? <Navigate to="/" replace /> : <LoginPage />} />
-      <Route path="/" element={profile ? <Home /> : <Navigate to="/login" replace />} />
+      <Route element={profile ? <Layout /> : <Navigate to="/login" replace />}>
+        <Route path="/" element={<Placeholder name="Dashboard" />} />
+        <Route path="/entries" element={<Placeholder name="Time Entries" />} />
+        <Route path="/shifts" element={<Placeholder name="Shifts & Reports" />} />
+      </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
