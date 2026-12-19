@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../lib/api'
+import { subscribeToClockEvents } from '../lib/realtime'
 import type { EntriesPage, Summary, TimeEntry } from '../types'
 import { EmptyState } from '../components/EmptyState'
 import { ErrorState } from '../components/ErrorState'
@@ -59,8 +60,8 @@ export function DashboardPage() {
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
 
-  const load = useCallback(() => {
-    setLoading(true)
+  const load = useCallback((silent = false) => {
+    if (!silent) setLoading(true)
     setFailed(false)
     Promise.all([
       api<EntriesPage>('/time-entries?pageSize=50'),
@@ -83,6 +84,11 @@ export function DashboardPage() {
 
   useEffect(() => {
     load()
+  }, [load])
+
+  // Quietly refetch when a time entry or a break changes
+  useEffect(() => {
+    return subscribeToClockEvents(() => load(true))
   }, [load])
 
   if (failed) return <ErrorState message="Could not load the dashboard." onRetry={load} />
