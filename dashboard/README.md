@@ -49,6 +49,8 @@ Only admin and manager accounts can sign in. Employee accounts are rejected.
 ## Environment variables
 
 - VITE_API_URL: base URL of the backend API
+- VITE_SUPABASE_URL: Supabase project URL, used for the live clocked-in board
+- VITE_SUPABASE_PUBLISHABLE_KEY: Supabase publishable key (never use the secret key here)
 
 ## Demo accounts
 
