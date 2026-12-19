@@ -29,6 +29,17 @@ REST API for the Time Tracker app. Built with Fastify 5, TypeScript, Zod and Sup
 
 The API listens on http://localhost:3000 by default.
 
+## Database setup
+
+Run this once on a new Supabase project, before the first start:
+
+1. Open the Supabase SQL Editor, paste the whole file supabase/schema.sql and run it. It creates the tables, indexes, row level security policies, the Realtime publication and the default break rules.
+2. Go to Authentication > Hooks, enable "Customize Access Token (JWT) Claims" and select the function public.custom_access_token_hook. Without it every user is treated as an employee, because the policies read the user_role claim from the token.
+3. Go to Storage and create two buckets: avatars and reports.
+4. Optional: run npm run seed to load the demo accounts and data.
+
+Note: schema.sql was exported from the working project and has not been tested on an empty project yet.
+
 ## Environment variables
 
 - SUPABASE_URL: Supabase project URL
