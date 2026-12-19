@@ -54,7 +54,7 @@ export default function ClockScreen() {
   const { entry, rules, loading, refreshing, error, busy } = clock;
 
   const [now, setNow] = useState(Date.now());
-  const [summary, setSummary] = useState<{ worked: number; breaks: number } | null>(null);
+  const [summary, setSummary] = useState<{ worked: number; breaks: number; warning: string | null } | null>(null);
 
   // Tick every second only while there is an open entry.
   useEffect(() => {
@@ -94,7 +94,7 @@ export default function ClockScreen() {
     try {
       if (entry) {
         const result = await clock.clockOut();
-        setSummary({ worked: result.workedMinutes, breaks: result.breakMinutes });
+        setSummary({ worked: result.workedMinutes, breaks: result.breakMinutes, warning: result.breakWarning });
         toast.show('Clocked out', 'success');
       } else {
         await clock.clockIn();
@@ -239,6 +239,11 @@ export default function ClockScreen() {
                       </Text>
                     </View>
                   </View>
+                  {summary.warning ? (
+                    <Text style={[Typography.caption, { color: '#F59E0B', marginTop: 12 }]}>
+                      {summary.warning}
+                    </Text>
+                  ) : null}
                 </GlassCard>
               </Animated.View>
             ) : null}

@@ -36,7 +36,7 @@ export type CurrentEntry = TimeEntry & {
 export type ClockOutResult = TimeEntry & {
   workedMinutes: number;
   breakMinutes: number;
-  breakWarning: unknown;
+  breakWarning: string | null;
 };
 
 export type Shift = {
