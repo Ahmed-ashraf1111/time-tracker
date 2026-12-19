@@ -143,7 +143,10 @@ export default function ProfileScreen() {
             <Skeleton height={52} radius={Radii.lg} />
           </View>
         ) : error && !profile ? (
-          <ErrorState message={error} onRetry={reload} />
+          <View style={styles.list}>
+            <ErrorState message={error} onRetry={reload} />
+            <Button title="Sign out" variant="danger" onPress={() => logout()} />
+          </View>
         ) : profile ? (
           <View style={styles.list}>
             <Animated.View entering={FadeInDown.duration(Motion.normal)} style={styles.center}>
