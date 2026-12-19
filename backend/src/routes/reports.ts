@@ -15,6 +15,7 @@ const LATE_GRACE_MINUTES = 5;
 
 interface Row {
   user_id: string;
+  shift_id: string | null;
   clock_in: string;
   clock_out: string | null;
   profiles: { name: string; weekly_target_hours: number } | null;
@@ -61,7 +62,7 @@ async function buildSummary(q: z.infer<typeof reportQuery>): Promise<SummaryLine
   let query = supabaseAdmin
     .from("time_entries")
     .select(
-      "user_id, clock_in, clock_out, profiles!time_entries_user_id_fkey(name, weekly_target_hours), shifts(planned_start, planned_end), breaks(start_at, end_at)"
+      "user_id, shift_id, clock_in, clock_out, profiles!time_entries_user_id_fkey(name, weekly_target_hours), shifts(planned_start, planned_end), breaks(start_at, end_at)"
     )
     .order("clock_in", { ascending: true });
   if (q.userId) query = query.eq("user_id", q.userId);
@@ -73,6 +74,8 @@ async function buildSummary(q: z.infer<typeof reportQuery>): Promise<SummaryLine
   const rows = (data ?? []) as unknown as Row[];
 
   const lines = new Map<string, { line: SummaryLine; minutes: number; overtimeMinutes: number }>();
+  // Late arrival is counted once per shift (the first clock-in); rows are ordered by clock_in
+  const lateCounted = new Set<string>();
   for (const r of rows) {
     const bucket = bucketOf(new Date(r.clock_in), q.period);
     const key = `${r.user_id}|${bucket}`;
@@ -100,7 +103,9 @@ async function buildSummary(q: z.infer<typeof reportQuery>): Promise<SummaryLine
       if (over > 0) entry.overtimeMinutes += over;
     }
 
-    if (r.shifts) {
+    const lateKey = `${r.user_id}|${r.shift_id}`;
+    if (r.shifts && r.shift_id && !lateCounted.has(lateKey)) {
+      lateCounted.add(lateKey);
       const lateBy =
         (new Date(r.clock_in).getTime() - new Date(r.shifts.planned_start).getTime()) / 60000;
       if (lateBy > LATE_GRACE_MINUTES) entry.line.lateArrivals += 1;
