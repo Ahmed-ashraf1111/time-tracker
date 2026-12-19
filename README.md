@@ -38,4 +38,4 @@ Running npm run seed in the backend resets the demo accounts and their data.
 ## Videos
 
 - Walkthrough: TODO
-- Strength Showcase: TODO
+- Strength Showcase: https://drive.google.com/file/d/1VjrOj8s1pLvv5WhI-iD0dyAE4CMVSYrz/view?usp=drive_link
